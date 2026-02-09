@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2CE6B6" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="#070A12"/>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <g fill="rgba(255,255,255,0.70)" font-family="Inter, system-ui" text-anchor="middle">
+    <text x="600" y="120" font-size="34" font-weight="800">Imagen (conferencia)</text>
+    <text x="600" y="160" font-size="18" font-weight="700" fill="rgba(255,255,255,0.55)">Reemplaza por assets/conference.jpg</text>
+  </g>
+  <g fill="rgba(255,255,255,0.10)">
+    <rect x="160" y="260" width="880" height="360" rx="22"/>
+  </g>
+  <g stroke="rgba(44,230,182,0.32)" stroke-width="2">
+    <path d="M220 560 L360 420 L470 480 L610 360 L760 460 L920 340" fill="none"/>
+  </g>
+  <g fill="rgba(124,92,255,0.55)">
+    <circle cx="360" cy="420" r="8"/>
+    <circle cx="470" cy="480" r="8"/>
+    <circle cx="610" cy="360" r="8"/>
+    <circle cx="760" cy="460" r="8"/>
+    <circle cx="920" cy="340" r="8"/>
+  </g>
+</svg>

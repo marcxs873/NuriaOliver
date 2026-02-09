@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Nuria Oliver</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 3D background -->
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand__dot" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Navegación">
+        <a href="#bio">Bio</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#conocimientos">Conocimientos</a>
+        <a href="#logros">Logros</a>
+        <a href="#media">Media</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero section">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="kicker reveal">Perfil interactivo</p>
+            <h1 class="title reveal" data-split>
+              <span id="name">NOMBRE APELLIDOS</span>
+            </h1>
+            <p class="subtitle reveal" id="headline">
+              Investigadora en <strong>Área</strong> · <span class="muted">Ciudad / País</span>
+            </p>
+
+            <div class="hero__facts reveal" role="list" aria-label="Datos clave">
+              <div class="fact" role="listitem">
+                <div class="fact__label">Especialidad</div>
+                <div class="fact__value" id="specialty">—</div>
+              </div>
+              <div class="fact" role="listitem">
+                <div class="fact__label">Institución</div>
+                <div class="fact__value" id="institution">—</div>
+              </div>
+              <div class="fact" role="listitem">
+                <div class="fact__label">Impacto</div>
+                <div class="fact__value" id="impact">—</div>
+              </div>
+            </div>
+
+            <div class="hero__cta reveal">
+              <a class="btn" href="#bio">Ver historia</a>
+              <a class="btn btn--ghost" href="#media">Foto y vídeo</a>
+            </div>
+
+            
+          </div>
+
+          <aside class="card portrait reveal" aria-label="Imagen de la científica">
+            <div class="portrait__frame">
+              <img id="portraitImg" src="images/Nuria.jpg" alt="Retrato de la científica" loading="lazy" />
+              <div class="portrait__glow" aria-hidden="true"></div>
+            </div>
+            <div class="portrait__meta">
+              <div class="portrait__name" id="portraitName">NOMBRE APELLIDOS</div>
+              <div class="portrait__role" id="portraitRole">Rol / Cargo</div>
+            </div>
+          </aside>
+        </div>
+
+        
+      </section>
+
+      <section id="preguntas" class="section">
+        <div class="container">
+          <h2 class="h2 reveal">Pregunta y resumen</h2>
+          <div class="grid2">
+            <div class="panel reveal">
+              <p class="muted" style="margin-top:0">
+                Haz una pregunta sobre lo que aparece en esta página (bio, trayectoria, logros, conocimientos…) y te respondo con un resumen.
+              </p>
+
+              <form id="qaForm" class="qa" autocomplete="off">
+                <label class="qa__label" for="qaInput">Tu pregunta</label>
+                <textarea
+                  id="qaInput"
+                  class="qa__input"
+                  rows="3"
+                  placeholder="Ej.: ¿Cuál es su especialidad? / Resume su trayectoria / ¿Qué logros destacan?"
+                  required
+                ></textarea>
+                <div class="qa__hint muted">Tip: escribe <span class="qa__cmd">/ayuda</span> para ver ejemplos.</div>
+                <div class="qa__actions">
+                  <button class="btn" type="submit">Responder</button>
+                  <button id="qaClear" class="btn btn--ghost" type="button">Limpiar</button>
+                  <button id="qaHelp" class="btn btn--ghost" type="button">Ayuda</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel reveal" aria-live="polite" aria-atomic="true">
+              <div class="qa__answerTitle">Respuesta</div>
+              <div id="qaAnswer" class="qa__answer muted">Escribe una pregunta y pulsa “Responder”.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bio" class="section">
+        <div class="container">
+          <h2 class="h2 reveal">Biografía</h2>
+          <div class="grid2">
+            <div class="panel reveal">
+              <p class="lead" id="bioLead">
+                Escribe aquí un resumen potente (3–5 líneas) con su misión, motivación y el porqué de su trabajo.
+              </p>
+              <p class="muted" id="bioLong">
+                Añade más contexto: formación, intereses, valores, estilo de investigación y lo que la hace única.
+              </p>
+            </div>
+            <div class="panel reveal">
+              <div class="quote" id="quote">
+                “Una frase inspiradora o idea clave de su investigación.”
+              </div>
+              <div class="quote__by" id="quoteBy">— Nombre Apellidos</div>
+
+              <div class="stats" aria-label="Métricas">
+                <div class="stat">
+                  <div class="stat__n" id="metric1N">10+</div>
+                  <div class="stat__l" id="metric1L">años investigando</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__n" id="metric2N">25</div>
+                  <div class="stat__l" id="metric2L">publicaciones</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__n" id="metric3N">3</div>
+                  <div class="stat__l" id="metric3L">premios</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="trayectoria" class="section">
+        <div class="container">
+          <h2 class="h2 reveal">Trayectoria</h2>
+          <p class="muted reveal">Al hacer scroll, cada hito aparece con animación.</p>
+
+          <ol class="timeline" id="timeline" aria-label="Línea de tiempo">
+            <!-- timeline injected -->
+          </ol>
+        </div>
+      </section>
+
+      <section id="conocimientos" class="section">
+        <div class="container">
+          <h2 class="h2 reveal">Conocimientos y habilidades</h2>
+          <div class="skills">
+            <div class="panel reveal">
+              <h3 class="h3">Áreas</h3>
+              <div class="pills" id="areas"></div>
+            </div>
+            <div class="panel reveal">
+              <h3 class="h3">Herramientas</h3>
+              <div class="pills" id="tools"></div>
+            </div>
+            <div class="panel reveal">
+              <h3 class="h3">Competencias</h3>
+              <div class="pills" id="skills"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="logros" class="section">
+        <div class="container">
+          <h2 class="h2 reveal">Logros destacados</h2>
+          <div class="cards" id="achievements" aria-label="Logros">
+            <!-- achievements injected -->
+          </div>
+        </div>
+      </section>
+
+      <section id="media" class="section">
+        <div class="container">
+          <h2 class="h2 reveal">Imagen y vídeo</h2>
+          <div class="grid2">
+            <div class="panel reveal">
+              <h3 class="h3">Galería</h3>
+              <div class="mediaGrid">
+                <figure class="mediaTile" data-tilt>
+                  <img src="images/formal.png" alt="Imagen 1" loading="lazy" />
+                  <figcaption>Imagen principal</figcaption>
+                </figure>
+                <figure class="mediaTile" data-tilt>
+                  <img src="images/principal.png" alt="Imagen 2" loading="lazy" />
+                  <figcaption>Trabajo en laboratorio</figcaption>
+                </figure>
+                <figure class="mediaTile" data-tilt>
+                  <img src="images/conferencia.png" alt="Imagen 3" loading="lazy" />
+                  <figcaption>Conferencia / divulgación</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="panel reveal">
+              <h3 class="h3">Vídeo</h3>
+              <div class="videoWrap" data-tilt>
+                <!-- Opción A: archivo local en assets/video.mp4 -->
+                <video id="video" controls preload="metadata" poster="assets/video-poster.jpg">
+                  <source src="video/Nuria_Oliver__La_IA_Humana.mp4" type="video/mp4" />
+                  Tu navegador no soporta vídeo HTML5.
+                </video>
+
+                <!-- Opción B: YouTube (si lo prefieres, sustituye el <video> por un <iframe>) -->
+                <!--
+                <iframe
+                  src="https://www.youtube.com/embed/ID_DEL_VIDEO"
+                  title="Vídeo"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+                -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer section">
+        <div class="container">
+          <div class="footer__grid">
+            <div class="footer__left">
+              <div class="footer__title" id="footerTitle">NOMBRE APELLIDOS</div>
+              <div class="muted" id="footerSubtitle">Área · Institución</div>
+              <div class="muted footer__small">© <span id="year"></span> · Perfil educativo</div>
+            </div>
+
+            <div class="footer__right" aria-label="Enlaces">
+              <a class="footerLink" href="#inicio">Inicio</a>
+              <a class="footerLink" href="#trayectoria">Trayectoria</a>
+              <a class="footerLink" href="#logros">Logros</a>
+              <a class="footerLink" href="#media">Media</a>
+              <a class="footerLink" href="#preguntas">Preguntas</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Video modal -->
+    <div id="videoModal" class="modal" hidden aria-hidden="true">
+      <div class="modal__backdrop" data-modal-close aria-hidden="true"></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-label="Vídeo">
+        <button id="videoModalClose" class="modal__close" type="button" data-modal-close aria-label="Cerrar">×</button>
+        <div id="videoModalMount" class="modal__content"></div>
+      </div>
+    </div>
+
+    <script src="content.js"></script>
+    <!-- Three.js como script clásico: funciona también al abrir index.html sin servidor -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="main.js" defer></script>
+  </body>
+</html>
